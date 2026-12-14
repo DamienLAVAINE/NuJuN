@@ -1,8 +1,4 @@
 const tracks = [
-  { name: "66", file: "audio/66 V4.mp3", duration: "4:06" },
-  { name: "80 v5", file: "audio/80 v5.mp3", duration: "4:00" },
-  { name: "81 v3", file: "audio/81 v3.mp3", duration: "4:13" },
-  { name: "86 v6 ", file: "audio/86 v6 .mp3", duration: "3:31" },
   { name: "66 record 25.10", file: "audio/66 - record 25.10 (zoom).mp3", duration: "3:41" },
   { name: "80 record 14.11", file: "audio/80 record 14.11.mp3", duration: "3:21" },
   { name: "81 record 14.11", file: "audio/81 record 14.11.mp3", duration: "3:48" },
