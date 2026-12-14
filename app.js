@@ -1,10 +1,10 @@
 const tracks = [
-  { name: "66 record 25.10", file: "audio/66 - record 25.10 (zoom).mp3", duration: "3:41" },
-  { name: "80 record 14.11", file: "audio/80 record 14.11.mp3", duration: "3:21" },
+  { name: "66 (Colors in shape) record 25.10", file: "audio/66 - record 25.10 (zoom).mp3", duration: "3:41" },
+  { name: "80 (Falling) record 14.11", file: "audio/80 record 14.11.mp3", duration: "3:21" },
   { name: "81 record 14.11", file: "audio/81 record 14.11.mp3", duration: "3:48" },
   { name: "86 record 13.12", file: "audio/86 (record 13.12)_mixed.mp3", duration: "3:50" },
   { name: "87 record 13.12", file: "audio/87 (record 13.12)_mixed.mp3", duration: "3:45" },
-  { name: "This is record 13.12", file: "audio/This is us (record 13.12)_mixed.mp3", duration: "3:38" },
+  { name: "This is us another day record 13.12", file: "audio/This is us (record 13.12)_mixed.mp3", duration: "3:38" },
   
 ];
 
