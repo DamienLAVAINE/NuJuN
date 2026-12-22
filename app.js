@@ -138,8 +138,9 @@ function toggleRepeat() {
 $("play-btn").addEventListener("click", playPause);
 $("next-btn").addEventListener("click", nextTrack);
 $("prev-btn").addEventListener("click", prevTrack);
-$("back-btn").addEventListener("click", () => skip(-10));
-$("fwd-btn").addEventListener("click", () => skip(10));
+document.querySelectorAll(".skip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => skip(Number(btn.dataset.skip)));
+});
 repeatBtn.addEventListener("click", toggleRepeat);
 $("download-btn").addEventListener("click", downloadCurrentTrack);
 
@@ -158,14 +159,44 @@ audio.addEventListener("timeupdate", () => {
   if (!seeking) drawWave();
 });
 
-// Raccourcis clavier : espace = lecture/pause, flèches = ±10 s
+// Raccourcis clavier : espace = lecture/pause, flèches = ±10 s (±30 s avec Maj),
+// M = repère, F = plein écran
 document.addEventListener("keydown", (e) => {
   if (e.target.closest("input") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.code === "Space") { e.preventDefault(); playPause(); }
   else if (e.key === "m" || e.key === "M") addCue();
-  else if (e.key === "ArrowRight") skip(10);
-  else if (e.key === "ArrowLeft") skip(-10);
+  else if (e.key === "f" || e.key === "F") toggleFullscreen();
+  else if (e.key === "ArrowRight") skip(e.shiftKey ? 30 : 10);
+  else if (e.key === "ArrowLeft") skip(e.shiftKey ? -30 : -10);
 });
+
+/* -------------------------
+   PLEIN ÉCRAN
+   Bouton masqué si le navigateur ne le permet pas (Safari sur iPhone).
+--------------------------*/
+const fullscreenBtn = $("fullscreen-btn");
+const pageEl = document.documentElement;
+const requestFs = pageEl.requestFullscreen || pageEl.webkitRequestFullscreen;
+const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+function toggleFullscreen() {
+  if (!requestFs) return;
+  // Les anciens Safari ne renvoient pas de promesse.
+  Promise.resolve(isFullscreen() ? exitFs.call(document) : requestFs.call(pageEl)).catch(() => {});
+}
+
+function updateFullscreenBtn() {
+  const on = isFullscreen();
+  pageEl.classList.toggle("is-fullscreen", on);
+  fullscreenBtn.setAttribute("aria-label", on ? "Quitter le plein écran" : "Plein écran");
+  fullscreenBtn.title = (on ? "Quitter le plein écran" : "Plein écran") + " (F)";
+}
+
+fullscreenBtn.hidden = !requestFs;
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFullscreenBtn);
+document.addEventListener("webkitfullscreenchange", updateFullscreenBtn);
 
 /* -------------------------
    FORME D'ONDE
