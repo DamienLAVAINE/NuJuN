@@ -24,9 +24,15 @@
           <span class="muted now-label" id="now-label">Prêt</span>
           <h2 id="title">Sélectionne un morceau</h2>
         </div>
-        <button type="button" class="icon-btn" id="download-btn" aria-label="Télécharger le morceau" title="Télécharger">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <div class="now-actions">
+          <button type="button" class="icon-btn" id="fullscreen-btn" aria-label="Plein écran" title="Plein écran (F)">
+            <svg class="i-enter" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="download-btn" aria-label="Télécharger le morceau" title="Télécharger">
+            <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="wave-wrap">
@@ -36,15 +42,18 @@
 
       <div class="time-info">
         <span id="current-time">0:00</span>
+        <div class="skips" role="group" aria-label="Se déplacer dans le morceau">
+          <button type="button" class="skip-btn" data-skip="-30" aria-label="Reculer de 30 secondes" title="−30 s (Maj + ←)">−30</button>
+          <button type="button" class="skip-btn" data-skip="-10" aria-label="Reculer de 10 secondes" title="−10 s (←)">−10</button>
+          <button type="button" class="skip-btn" data-skip="10" aria-label="Avancer de 10 secondes" title="+10 s (→)">+10</button>
+          <button type="button" class="skip-btn" data-skip="30" aria-label="Avancer de 30 secondes" title="+30 s (Maj + →)">+30</button>
+        </div>
         <span id="duration">0:00</span>
       </div>
 
       <div class="controls">
         <button type="button" class="icon-btn" id="repeat-btn" aria-label="Répéter le morceau" aria-pressed="false" title="Répéter">
           <svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="back-btn" aria-label="Reculer de 10 secondes" title="−10 s">
-          <span class="skip-label">−10</span>
         </button>
         <button type="button" class="icon-btn" id="prev-btn" aria-label="Morceau précédent" title="Précédent">
           <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></svg>
@@ -55,9 +64,6 @@
         </button>
         <button type="button" class="icon-btn" id="next-btn" aria-label="Morceau suivant" title="Suivant">
           <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5.5v13L14.5 12z" fill="currentColor"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="fwd-btn" aria-label="Avancer de 10 secondes" title="+10 s">
-          <span class="skip-label">+10</span>
         </button>
         <button type="button" class="icon-btn" id="cue-btn" aria-label="Ajouter un repère ici" title="Ajouter un repère (M)">
           <svg viewBox="0 0 24 24"><path d="M6 21V4h9l-1.5 3.5L15 11H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v6m-3-3h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
